@@ -192,7 +192,7 @@ public partial class MainWindow : Window
                     var (cx, cy) = GetCursorLogicalPosition();
                     _engine.SpawnSnowballAt(cx, Math.Min(cy, _engine.GroundY - 22f), 17f);
                     _tray?.SyncChecks();
-                    _engine.ShowToast("Kar topu oluşturuldu! İkisini üst üste koy → Kardan Adam!", 2.8f);
+                    _engine.ShowToast(Strings.SnowballSpawnedToast, 2.8f);
                     handled = true;
                     break;
                 case Win32Overlay.HOTKEY_DECOR:
@@ -200,7 +200,7 @@ public partial class MainWindow : Window
                     _engine.Settings.ShowChristmasTree = next;
                     _engine.Settings.ShowCableCar = next;
                     _tray?.SyncChecks();
-                    _engine.ShowToast(next ? "Yılbaşı Ağacı & Teleferik açıldı" : "Yılbaşı Ağacı & Teleferik gizlendi", 2.2f);
+                    _engine.ShowToast(next ? Strings.DecorOnToast : Strings.DecorOffToast, 2.2f);
                     handled = true;
                     break;
                 case Win32Overlay.HOTKEY_SNOWMEN:

@@ -136,7 +136,7 @@ public sealed class SnowEngine
             Snowmen[1].ActionCooldown = 3.2f;
         }
 
-        ShowToast("Kar Masaüstü aktif  •  Ctrl+Shift+D: Tipi  •  Ctrl+Shift+K: Küreyici  •  Ctrl+Shift+S: Kar Topu");
+        ShowToast(Strings.StartupToast, 5.5f);
     }
 
     public void UpdateGroundBaseline(float targetGroundY, float dt)
@@ -261,7 +261,7 @@ public sealed class SnowEngine
             f.Y = NextFloat(-80f, Height * 0.22f);
             Flakes.Add(f);
         }
-        ShowToast("Hızlı Kar Patlaması! (Ctrl+Shift+D)", 2.5f);
+        ShowToast(Strings.SnowBurstToast, 2.5f);
         _sound.PlaySnowPoof(Settings.SoundEnabled);
     }
 
@@ -274,7 +274,7 @@ public sealed class SnowEngine
         Plow.Y = GroundY;
         Plow.X = Plow.Direction > 0 ? -240f : Width + 240f;
         Plow.Speed = 430f;
-        ShowToast("Kar Küreyici Yola Çıktı! (Ctrl+Shift+K)", 2.6f);
+        ShowToast(Strings.SnowplowToast, 2.6f);
         _sound.PlayPlowHorn(Settings.SoundEnabled);
     }
 
@@ -287,7 +287,7 @@ public sealed class SnowEngine
         Tree.SnowCap = 0f;
         foreach (var cab in CableCar.Cabins)
             cab.RoofSnow = 0f;
-        ShowToast("Tüm karlar temizlendi", 2.0f);
+        ShowToast(Strings.ClearSnowToast, 2.0f);
     }
 
     private bool _prevOnlySnowSavedSnowmen = true;
@@ -306,7 +306,7 @@ public sealed class SnowEngine
         }
         else
         {
-            ShowToast("Kar Masaüstü tekrar açıldı (Ctrl+Shift+H ile gizle)", 2.2f);
+            ShowToast(Strings.ResumedToast, 2.2f);
         }
     }
 
@@ -331,14 +331,14 @@ public sealed class SnowEngine
             if (Settings.Intensity == SnowIntensity.Off)
                 Settings.Intensity = SnowIntensity.Normal;
 
-            ShowToast("Sadece Kar Modu AÇIK (Ctrl+Shift+O ile oyuncakları geri getir)", 2.8f);
+            ShowToast(Strings.OnlySnowOnToast, 2.8f);
         }
         else
         {
             Settings.ShowSnowmen = _prevOnlySnowSavedSnowmen || true;
             Settings.ShowChristmasTree = _prevOnlySnowSavedTree;
             Settings.ShowCableCar = _prevOnlySnowSavedCable;
-            ShowToast("Sadece Kar Modu kapatıldı — kardan adamlar & süsler geri geldi!", 2.5f);
+            ShowToast(Strings.OnlySnowOffToast, 2.5f);
         }
     }
 
@@ -350,7 +350,7 @@ public sealed class SnowEngine
             _dragSnowman = null;
             _dragSnowball = null;
             ThrownSnowballs.Clear();
-            ShowToast("Kardan adamlar gizlendi (Ctrl+Shift+M ile geri açabilirsin)", 2.8f);
+            ShowToast(Strings.SnowmenHiddenToast, 2.8f);
         }
         else
         {
@@ -359,7 +359,7 @@ public sealed class SnowEngine
                 SpawnSnowman(Width * 0.28f, threeTier: true, scale: 0.96f, hat: SnowmanHat.TopHat);
                 SpawnSnowman(Width * 0.68f, threeTier: true, scale: 1.0f, hat: SnowmanHat.SantaHat);
             }
-            ShowToast("Kardan adamlar geri geldi!", 2.4f);
+            ShowToast(Strings.SnowmenShownToast, 2.4f);
         }
     }
 
@@ -406,7 +406,7 @@ public sealed class SnowEngine
         Snowmen.Clear();
         Snowballs.Clear();
         ThrownSnowballs.Clear();
-        ShowToast("Kardan adamlar temizlendi", 2.0f);
+        ShowToast(Strings.ClearSnowmenToast, 2.0f);
     }
 
     public void UpdateSurfaces(List<TrackedSurface> tracked, float dt)
@@ -1341,7 +1341,7 @@ public sealed class SnowEngine
 
                 var sm = SpawnSnowman(spawnX, threeTier: false, scale: scale);
                 _sound.PlaySnowmanBuilt(Settings.SoundEnabled);
-                ShowToast("Yeni kardan adam oluşturuldu! (3. kar topuyla büyütebilir, sağ tıkla şapka değiştirebilirsin)", 3.2f);
+                ShowToast(Strings.SnowmanBuiltToast, 3.2f);
                 return;
             }
         }

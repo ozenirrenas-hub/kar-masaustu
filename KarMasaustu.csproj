@@ -10,7 +10,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>KarMasaustu</AssemblyName>
     <RootNamespace>KarMasaustu</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>Kar Masaüstü</Product>
     <Description>Native Windows winter snow overlay with folder/window accumulation, snowmen, Christmas tree, and cable car.</Description>
     <Deterministic>true</Deterministic>
