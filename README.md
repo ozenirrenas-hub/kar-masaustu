@@ -1,62 +1,62 @@
 # ❄️ Kar Masaüstü
 
-**Windows masaüstüne doğal, hafif ve etkileşimli bir kış atmosferi getiren native C# (.NET 10 + WPF + SkiaSharp) overlay uygulaması.**
+**English** | **[🇹🇷 Türkçe](README.tr.md)**
 
-*A lightweight, native Windows winter desktop overlay with real-time snow physics, folder & window-ledge snow accumulation, interactive snowmen, a snowplow, a Christmas tree, and a cable car.*
+**A lightweight, native Windows winter desktop overlay written in C# (.NET 10 + WPF + SkiaSharp) with real-time snow physics, folder & window-ledge snow accumulation, interactive snowmen, a snowplow, a Christmas tree, and a cable car.**
 
 ![Kar Masaüstü Live Demo](assets/demo.gif)
 
 ---
 
-## ⬇️ İndir / Download
+## ⬇️ Download
 
-En son hazır sürümü tek tıkla indirin (ekstra .NET kurulumu gerektirmez — Windows 10/11 x64):
+Download the latest standalone `.exe` for **Windows 10/11 (x64)** — no .NET runtime installation required:
 
-👉 **[Son Sürümü İndir (`KarMasaustu.exe`)](https://github.com/ozenirrenas-hub/kar-masaustu/releases/latest)**
+👉 **[Download Latest Release (`KarMasaustu.exe`)](https://github.com/ozenirrenas-hub/kar-masaustu/releases/latest)**
 
-> **Windows SmartScreen Notu / SmartScreen Notice:** Açık kaynaklı ve imzasız bireysel bir `.exe` olduğu için Windows ilk açılışta uyarı gösterebilir (*Ek bilgi → Yine de çalıştır* / *More info → Run anyway*) veya aşağıdan doğrudan kaynak koddan derleyebilirsiniz.
-
----
-
-## ✨ Özellikler / Features
-
-- **📁 Klasör & Pencere Üstü Kar Birikimi / Folder & Window Ledge Snow:** Kar taneleri masaüstü klasörlerinin ve açık pencerelerin üst kenarlarında birikir; pencereyi hızlıca salladığınızda kar ataletle kayıp kenardan dökülür.
-- **⛄ Etkileşimli Kardan Adam & Kartopu Savaşı / Interactive Snowmen & Snowball War:** Kar topları oluşturup üst üste koyarak kardan adam yapın, şapkalarını değiştirin (sağ tık / çift tık), kartopu fırlatın.
-- **🚜 Kar Küreyici / Snowplow:** Tek kısayolla görev çubuğu üzerindeki birikmiş karı süpüren animasyonlu kar küreyici gönderin.
-- **🎄 Yılbaşı Ağacı & 🚡 Teleferik / Christmas Tree & Cable Car:** Işık modu değiştirilebilir yılbaşı ağacı ve istasyonda frenleyen animasyonlu teleferik.
-- **⚡ Düşük CPU & Adaptif VSync (60–300 Hz) / Adaptive VSync:** Donanım VSync (`DwmFlush`) ile 60–300 Hz monitörlere otomatik uyum sağlar; sakin sahnede ~%3 CPU, gizliyken **%0 CPU** tüketir.
-- **🌐 Otomatik Türkçe / İngilizce Arayüz / Auto TR & EN UI:** Sistem dilini otomatik algılar; sistem tepsisinden tek tıkla değiştirilebilir.
-- **🔊 %100 Offline & Prosedürel Sesler / 100% Offline Procedural Audio:** Harici ses dosyası, internet bağlantısı veya telemetri yok.
+> **Windows SmartScreen Notice:** Because this is an unsigned, indie open-source executable, Windows may show a *"Windows protected your PC"* prompt on first launch. Click **More info → Run anyway**, or build directly from source below.
 
 ---
 
-## ⌨️ Kısayollar / Hotkeys
+## ✨ Features
 
-Uygulama sağ alt sistem tepsisinde (`❄️`) çalışır. Tepsi ikonuna sağ tıklayarak tüm ayarlara ulaşabilir veya global kısayolları kullanabilirsiniz:
-
-| Kısayol / Shortcut | Türkçe | English |
-| :--- | :--- | :--- |
-| `Ctrl + Shift + H` | Her şeyi gizle / göster (%0 CPU) | Hide / Show all (0% CPU) |
-| `Ctrl + Shift + O` | Sadece Kar modu | Snow-Only mode |
-| `Ctrl + Shift + D` | Hızlı kar patlaması (tipi) | Snow burst |
-| `Ctrl + Shift + K` | Kar küreyici gönder | Dispatch snowplow |
-| `Ctrl + Shift + S` | İmleç konumunda kar topu oluştur | Spawn snowball at cursor |
-| `Ctrl + Shift + T` | Yılbaşı ağacı & teleferik | Toggle tree & cable car |
-| `Ctrl + Shift + M` | Kardan adamları aç / kapat | Toggle snowmen |
-| `Alt + Sürükle / Drag` | Zemin karından kar topu yuvarla | Roll snowball from ground snow |
+- **📁 Folder & Window Ledge Snow:** Snowflakes realistically pile up on top of desktop folders and open windows. Shake or drag a window sharply and the snow slides and spills off the edges with real inertia.
+- **⛄ Interactive Snowmen & Snowball Wars:** Spawn snowballs, stack them to build 2-tier or 3-tier snowmen, right-click / double-click to swap hats (Top Hat, Beanie, Viking, Crown, Santa), and watch them toss snowballs at each other.
+- **🚜 Animated Snowplow:** Press `Ctrl + Shift + K` to dispatch a snowplow with headlights that sweeps accumulated snow right off your taskbar.
+- **🎄 Christmas Tree & 🚡 Cable Car:** Cycle warm light modes on the Christmas tree and watch illuminated cable cars glide along the top of your screen.
+- **⚡ Low CPU & Adaptive VSync (60–300 Hz):** Hardware `DwmFlush` VSync automatically adapts to your monitor refresh rate — ~3% CPU during calm snowfall and **0% CPU** when hidden.
+- **🌐 Auto English / Turkish UI:** Automatically matches your Windows language (switchable anytime from the system tray menu).
+- **🔊 100% Offline & Procedural Audio:** Zero external audio files, zero network calls, zero telemetry.
 
 ---
 
-## 🔒 Güvenlik ve Şeffaflık / Security & Transparency
+## ⌨️ Hotkeys
 
-- **%100 Offline:** Ağ erişimi, analitik, güncelleme kontrolü veya kayıt defteri değişikliği içermez.
-- **Masaüstü Klasör Koordinatları:** `Native/SurfaceTracker.cs`, yalnızca masaüstü simgelerinin ekrandaki konumlarını (`LVM_GETITEMRECT`) okuyarak karın klasörlerin tam üstüne hizalanmasını sağlar. Bu işlem için standart Windows Win32 API çağrıları (`OpenProcess`, `VirtualAllocEx`, `ReadProcessMemory`) kullanılır ve bellek/handle kaynakları her tarama sonunda `finally` bloğunda serbest bırakılır. İsterseniz tepsi menüsünden *"Klasör & Pencere Üstü Kar"* seçeneğini kapatabilirsiniz.
+The app lives quietly in your bottom-right **System Tray (`❄️`)**. Right-click the tray icon for all settings, or use global hotkeys anywhere:
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl + Shift + H` | Hide / Show all (0% CPU when hidden) |
+| `Ctrl + Shift + O` | Snow-Only mode (hide toys, keep snow) |
+| `Ctrl + Shift + D` | Trigger Snow Burst (blizzard) |
+| `Ctrl + Shift + K` | Dispatch Snowplow |
+| `Ctrl + Shift + S` | Spawn Snowball at cursor |
+| `Ctrl + Shift + T` | Toggle Christmas Tree & Cable Car |
+| `Ctrl + Shift + M` | Toggle Snowmen |
+| `Alt + Drag` | Roll a snowball from ground snow |
 
 ---
 
-## 🛠️ Kaynak Koddan Derleme / Build from Source
+## 🔒 Security & Transparency
 
-Gereksinim / Requirement: **.NET 10 SDK (Windows x64)**
+- **100% Offline:** No internet access, no analytics, no auto-updaters, and no registry modifications.
+- **Desktop Folder Detection:** `Native/SurfaceTracker.cs` reads desktop icon bounding rectangles (`LVM_GETITEMRECT`) so snow aligns cleanly on top of your folders. It uses standard Win32 calls (`OpenProcess`, `VirtualAllocEx`, `ReadProcessMemory`) and releases all handles and allocations in a `finally` block. You can disable *"Folder & Window Ledge Snow"* anytime from the tray menu.
+
+---
+
+## 🛠️ Build from Source
+
+Requires **.NET 10 SDK (Windows x64)**:
 
 ```powershell
 dotnet publish KarMasaustu.csproj -c Release -r win-x64 --self-contained true `
@@ -68,10 +68,10 @@ dotnet publish KarMasaustu.csproj -c Release -r win-x64 --self-contained true `
   -o dist\release
 ```
 
-Çıktı / Output: `dist\release\KarMasaustu.exe`
+Output: `dist\release\KarMasaustu.exe`
 
 ---
 
-## 📄 Lisans / License
+## 📄 License
 
 [MIT License](LICENSE)
